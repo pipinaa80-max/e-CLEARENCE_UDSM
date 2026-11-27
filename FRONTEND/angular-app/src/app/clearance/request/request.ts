@@ -77,6 +77,7 @@ export class ClearanceRequestComponent implements OnInit {
   });
 
   photoPreview: string | null = null;
+  residenceEvidenceFileName: string | null = null;
   undergraduateCertificateFileName: string | null = null;
   isSubmitting = false;
   hasSubmittedRequest = false;
