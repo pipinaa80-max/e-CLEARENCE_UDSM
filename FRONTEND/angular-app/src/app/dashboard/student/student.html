@@ -582,6 +582,16 @@
         placeholder="Enter the control number shown on your payment receipt"
         class="transcript-control-number-input"
       />
+
+      <!-- Hidden file input referenced by template variable #transcriptFilesInput -->
+      <input
+        #transcriptFilesInput
+        type="file"
+        multiple
+        accept="image/*,application/pdf"
+        style="display: none;"
+        (change)="onTranscriptReceiptsSelected($event)"
+      />
       <!-- Dropzone -->
       <div
         class="multi-receipt-dropzone"
