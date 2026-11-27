@@ -1,6 +1,6 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
-import { catchError, map, of } from '23dax                  ` rxjs';
+import { catchError, map, of } from 'rxjs';
 
 import { AuthService } from '../services/auth.service';
 import { UserRole } from '../models/user.model';
@@ -38,7 +38,7 @@ export const roleGuard = (allowedRoles: UserRole[]): CanActivateFn => {
 
         return router.createUrlTree([redirectPath]);
       }),
-      catchError((error) => {
+      catchError((error: unknown) => {
         console.error('RoleGuard: Could not verify the current user profile.', error);
         authService.logoutLocal();
         return of(router.createUrlTree(['/login']));
