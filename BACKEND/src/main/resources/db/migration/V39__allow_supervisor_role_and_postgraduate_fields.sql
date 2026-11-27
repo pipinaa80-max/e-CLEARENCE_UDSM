@@ -1,4 +1,4 @@
--- Flyway Migration V36: Allow SUPERVISOR role and add postgraduate clearance fields
+-- Flyway Migration V39: Allow SUPERVISOR role and add postgraduate clearance fields
 
 ALTER TABLE users DROP CONSTRAINT IF EXISTS users_role_check;
 
@@ -11,7 +11,8 @@ ALTER TABLE users
             'USAB_OFFICER', 'DARUSO_OFFICER', 'DEAN_OF_STUDENTS',
             'SMART_CARD_OFFICER', 'WORKSHOP_OFFICER', 'PRINCIPAL',
             'LABORATORY_OFFICER', 'LECTURER',
-            'DIRECTOR_OF_UNDERGRADUATE_STUDIES', 'DUS_SECRETARY', 'SUPERVISOR'
+            'DIRECTOR_OF_UNDERGRADUATE_STUDIES', 'DIRECTOR_OF_POSTGRADUATE_STUDIES',
+            'DUS_SECRETARY', 'SUPERVISOR'
         )
     );
 
