@@ -128,6 +128,18 @@ export class TranscriptDocumentsComponent implements OnInit {
     }
   }
 
+  private getLocalCategories(userId: string, paymentId: string): Set<string> {
+    const raw = localStorage.getItem(`udsm-transcript-doc-cats-${userId}-${paymentId}`);
+    if (!raw) return new Set<string>();
+    try {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        return new Set(parsed.map(item => String(item).trim().toLowerCase()));
+      }
+    } catch {}
+    return new Set<string>();
+  }
+
   onFileSelected(category: string, event: Event): void {
     if (this.isSubmitted || this.loading) return;
     const input = event.target as HTMLInputElement;

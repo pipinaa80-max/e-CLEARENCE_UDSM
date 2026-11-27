@@ -568,6 +568,14 @@ export class StudentDashboard implements OnInit, OnDestroy {
   // IN-DASHBOARD TRANSCRIPT REQUEST & MULTI-RECEIPT MODAL
   // =====================================================
   showTranscriptModal = false;
+  transcriptCopies: number = 1;
+  uploadedTranscriptReceipts: Array<{
+    file?: File;
+    fileName: string;
+    previewUrl: string | null;
+    sizeText: string;
+    receiptData?: string;
+  }> = [];
   transcriptCollectionMethod: 'Physical Collection' | 'Post by DHL' = 'Physical Collection';
   transcriptRegion = 'Dar es Salaam';
   transcriptWard = '';
@@ -581,6 +589,15 @@ export class StudentDashboard implements OnInit, OnDestroy {
   transcriptStatusLoaded = false;
   transcriptStatusLoadError = '';
   transcriptDocumentsVerified = false;
+
+  private readFileAsDataUrl(file: File): Promise<string> {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result as string);
+      reader.onerror = () => reject(reader.error);
+      reader.readAsDataURL(file);
+    });
+  }
 
   openTranscriptModal(): void {
     if (!this.transcriptStatusLoaded) {
