@@ -69,6 +69,10 @@ export class StudentDashboard implements OnInit, OnDestroy {
   isSubmittingReceipt = false;
   receiptSuccessMessage = '';
   receiptErrorMessage = '';
+  selectedReceiptFile: File | null = null;
+  receiptFileName: string = '';
+  receiptFileSizeText: string = '';
+  receiptPreviewUrl: string | null = null;
 
   openReceiptModal(): void {
     this.showReceiptModal = true;
