@@ -141,6 +141,21 @@ import { NotificationService } from '../../../core/services/notification.service
 
               <div class="dropdown-separator" role="separator"></div>
 
+              <!-- Dashboard / Role Switcher -->
+              <div class="dashboard-switcher-section">
+                <span class="switcher-heading">Switch Dashboard</span>
+                <div class="switcher-links">
+                  <a routerLink="/dashboard/lecturer" class="switcher-chip" (click)="showProfileCard = false">Lecturer</a>
+                  <a routerLink="/dashboard/supervisor" class="switcher-chip" (click)="showProfileCard = false">Supervisor</a>
+                  <a routerLink="/department/dashboard" class="switcher-chip" (click)="showProfileCard = false">Department</a>
+                  <a routerLink="/dashboard/admin" class="switcher-chip" (click)="showProfileCard = false">Admin</a>
+                  <a routerLink="/dashboard/finance" class="switcher-chip" (click)="showProfileCard = false">Finance</a>
+                  <a routerLink="/dashboard/library" class="switcher-chip" (click)="showProfileCard = false">Library</a>
+                </div>
+              </div>
+
+              <div class="dropdown-separator" role="separator"></div>
+
               <!-- Quick Sign Out in Dropdown -->
               <button
                 type="button"
@@ -771,6 +786,46 @@ import { NotificationService } from '../../../core/services/notification.service
         width: 280px;
         max-width: calc(100vw - 20px);
       }
+    }
+
+    /* Dashboard Switcher Chips */
+    .dashboard-switcher-section {
+      padding: 10px 12px;
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 8px;
+      margin: 8px 0;
+    }
+    .switcher-heading {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #f59e0b;
+      margin-bottom: 6px;
+    }
+    .switcher-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .switcher-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 6px;
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .switcher-chip:hover {
+      background: #f59e0b;
+      color: #001f34;
+      border-color: #f59e0b;
     }
   `]
 })
