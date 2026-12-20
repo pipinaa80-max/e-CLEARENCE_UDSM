@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 
 import { ClearanceOffice, ClearanceRequest } from '../../core/models/clearance.model';
 import { AuthService } from '../../core/services/auth.service';
@@ -36,7 +36,7 @@ export interface PostgraduateStudentRow {
 @Component({
   selector: 'app-supervisor-dashboard',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, DashboardHeaderComponent],
+  imports: [CommonModule, FormsModule, RouterLink, RouterLinkActive, DashboardHeaderComponent],
   templateUrl: './supervisor.component.html',
   styleUrl: './supervisor.component.css'
 })

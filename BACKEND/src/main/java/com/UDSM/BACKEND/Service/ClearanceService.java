@@ -374,8 +374,9 @@ public class ClearanceService {
                         }
                     }
 
-                    // Scope by Department if Supervisor with assigned department
-                    if (user.getRole() == ERole.SUPERVISOR && user.getDepartment() != null && !user.getDepartment().isBlank()) {
+                    // Scope by Department if Supervisor, Lecturer, or Academic Staff with assigned department
+                    if ((user.getRole() == ERole.SUPERVISOR || user.getRole() == ERole.LECTURER || user.getRole() == ERole.ACADEMIC_STAFF) 
+                            && user.getDepartment() != null && !user.getDepartment().isBlank()) {
                         String userDept = user.getDepartment().trim();
                         String studentDept = (cr.getDepartment() != null && !cr.getDepartment().isBlank())
                                 ? cr.getDepartment().trim()
@@ -1055,6 +1056,12 @@ public class ClearanceService {
             case DEPARTMENT_OFFICER -> "Department";
             case PRINCIPAL -> "Principal";
             case SUPERVISOR -> "Supervisor";
+            case LECTURER, ACADEMIC_STAFF -> {
+                if ("Supervisor".equalsIgnoreCase(requestedOffice)) {
+                    yield "Supervisor";
+                }
+                yield requestedOffice != null && !requestedOffice.isBlank() ? requestedOffice : "Department";
+            }
             default -> requestedOffice != null && !requestedOffice.isBlank() ? requestedOffice : "Department";
         };
     }

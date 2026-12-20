@@ -198,43 +198,18 @@ export class ParallelOfficeRequestTableComponent implements OnInit {
   }
 
   getRegistrationNumber(request: ClearanceRequest): string {
-    return request.registrationNumber?.trim() ||
-      this.getStudentProfile(request.studentId)?.registrationNumber?.trim() ||
-      this.getStudentProfile(request.studentId)?.studentId?.trim() ||
-      '—';
+    return request.registrationNumber?.trim() || '—';
   }
 
   getEmail(request: ClearanceRequest): string {
-    return request.email?.trim() || this.getStudentProfile(request.studentId)?.email?.trim() || '—';
+    return request.email?.trim() || '—';
   }
 
   getPhoneNumber(request: ClearanceRequest): string {
-    const profile = this.getStudentProfile(request.studentId);
-    return request.phoneNumber?.trim() || profile?.phoneNumber?.trim() || profile?.phone?.trim() || '—';
+    return request.phoneNumber?.trim() || '—';
   }
 
   getProgramme(request: ClearanceRequest): string {
-    return request.programme?.trim() || this.getStudentProfile(request.studentId)?.programme?.trim() || '—';
-  }
-
-  private getStudentProfile(studentId: string): StudentProfile | null {
-    if (this.studentCache.has(studentId)) {
-      return this.studentCache.get(studentId) ?? null;
-    }
-
-    try {
-      const storedUsers: unknown = JSON.parse(localStorage.getItem('udsm-local-users') ?? 'null');
-      const user = Array.isArray(storedUsers)
-        ? storedUsers.find((item): item is StudentProfile =>
-            typeof item === 'object' && item !== null &&
-            'id' in item && item.id === studentId)
-        : undefined;
-      this.studentCache.set(studentId, user ?? null);
-      return user ?? null;
-    } catch (error) {
-      console.error('Unable to read student profile data:', error);
-      this.studentCache.set(studentId, null);
-      return null;
-    }
+    return request.programme?.trim() || '—';
   }
 }

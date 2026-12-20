@@ -182,6 +182,15 @@
               aria-label="Search requests"
             />
           </div>
+          <select [(ngModel)]="selectedCollegeFilter" (ngModelChange)="currentPage = 1" class="board-select" aria-label="Filter college guild branch">
+            <option value="ALL">All College Guilds (Central)</option>
+            <option value="CoICT">CoICT Guild Branch</option>
+            <option value="CoET">CoET Guild Branch</option>
+            <option value="UDBS">UDBS Guild Branch</option>
+            <option value="CoNAS">CoNAS Guild Branch</option>
+            <option value="CoSS">CoSS &amp; CHIS Guild Branch</option>
+            <option value="SoED">SoED Guild Branch</option>
+          </select>
           <select [(ngModel)]="filterStatus" (ngModelChange)="onFilterChange()" class="board-select" aria-label="Filter status">
             <option value="Pending">Pending</option>
             <option value="Approved">Approved</option>

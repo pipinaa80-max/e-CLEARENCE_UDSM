@@ -171,6 +171,8 @@ export class DarusoComponent {
   editingGuildId: string | null = null;
   expandedGuildIds = new Set<string>();
 
+  selectedCollegeFilter = 'ALL';
+
   guildForm = {
     name: '',
     category: 'Collegiate Guild',
@@ -184,6 +186,16 @@ export class DarusoComponent {
 
   constructor() {
     this.loadGuilds();
+    const user = this.authService.getCurrentUser();
+    if (user?.college) {
+      const col = user.college.toUpperCase();
+      if (col.includes('ICT')) this.selectedCollegeFilter = 'CoICT';
+      else if (col.includes('ENG') || col.includes('ET')) this.selectedCollegeFilter = 'CoET';
+      else if (col.includes('BUS') || col.includes('UDBS')) this.selectedCollegeFilter = 'UDBS';
+      else if (col.includes('SCI') || col.includes('NAS')) this.selectedCollegeFilter = 'CoNAS';
+      else if (col.includes('SOC') || col.includes('HUM') || col.includes('SS')) this.selectedCollegeFilter = 'CoSS';
+      else if (col.includes('EDU') || col.includes('SOED')) this.selectedCollegeFilter = 'SoED';
+    }
   }
 
   setViewMode(mode: 'all' | 'requests' | 'guilds' | 'analytics'): void {
@@ -458,6 +470,14 @@ export class DarusoComponent {
 
   get filteredRequests(): ClearanceRequest[] {
     let list = this.requests;
+
+    if (this.selectedCollegeFilter && this.selectedCollegeFilter !== 'ALL') {
+      const target = this.selectedCollegeFilter.toUpperCase();
+      list = list.filter(r => {
+        const col = (r.college || '').toUpperCase();
+        return col.includes(target);
+      });
+    }
 
     if (this.searchTerm.trim()) {
       const s = this.searchTerm.toLowerCase();

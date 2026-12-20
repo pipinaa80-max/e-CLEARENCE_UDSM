@@ -89,7 +89,7 @@ export const routes: Routes = [
   {
     path: 'dashboard/lecturer',
     component: LecturerDashboard,
-    canActivate: [authGuard, roleGuard(['Lecturer'])]
+    canActivate: [authGuard, roleGuard(['Lecturer', 'Supervisor', 'Academic Staff', 'Administrator'])]
   },
   {
     path: 'dashboard/director-undergraduate-studies',
@@ -168,7 +168,7 @@ export const routes: Routes = [
   {
     path: 'dashboard/supervisor',
     component: SupervisorDashboardComponent,
-    canActivate: [authGuard, roleGuard(['Supervisor', 'Administrator'])]
+    canActivate: [authGuard, roleGuard(['Supervisor', 'Lecturer', 'Academic Staff', 'Administrator'])]
   },
   {
     path: 'supervisor/dashboard',

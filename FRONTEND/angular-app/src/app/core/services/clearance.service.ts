@@ -1368,27 +1368,8 @@ export class ClearanceService {
     this.storage.save(this.requestKey, requests);
   }
   private getStudentConfirmationDetails(request: ClearanceRequest): string {
-    let profile: Record<string, unknown> | undefined;
-    if (typeof window !== 'undefined') {
-      try {
-        const users: unknown = JSON.parse(window.localStorage.getItem('udsm-local-users') ?? 'null');
-        profile = Array.isArray(users)
-          ? users.find((user): user is Record<string, unknown> =>
-              typeof user === 'object' && user !== null && 'id' in user && user.id === request.studentId)
-          : undefined;
-      } catch {
-        profile = undefined;
-      }
-    }
-
-    const profileName = [profile?.['firstName'], profile?.['middleName'], profile?.['lastName']]
-      .filter((part): part is string => typeof part === 'string' && !!part.trim())
-      .join(' ');
-    const fullName = profileName || request.studentName?.trim() ||
-      (typeof profile?.['fullName'] === 'string' ? profile['fullName'].trim() : '') || 'Name unavailable';
-    const registrationNumber = request.registrationNumber?.trim() ||
-      (typeof profile?.['registrationNumber'] === 'string' ? profile['registrationNumber'].trim() : '') ||
-      (typeof profile?.['studentId'] === 'string' ? profile['studentId'].trim() : '') || 'Not available';
+    const fullName = request.studentName?.trim() || 'Name unavailable';
+    const registrationNumber = request.registrationNumber?.trim() || 'Not available';
 
     return `Student: ${fullName}\nRegistration number: ${registrationNumber}`;
   }
